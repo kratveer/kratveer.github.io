@@ -1,0 +1,85 @@
+.lab-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 20px; padding:18px 0; border-bottom:1px solid var(--line); }
+.lab-header strong { font-family:Manrope,sans-serif; font-size:1.3rem; }
+.lab-page { padding-bottom:50px; }
+.lab-page h1 { font-size:clamp(2.4rem,6vw,5rem); line-height:1.04; }
+.lab-page h2 { font-size:clamp(1.35rem,3vw,2rem); line-height:1.18; }
+.lab-page a:not(.lab-button) { text-underline-offset:4px; }
+.lab-hero { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; padding:36px 0; border-bottom:1px solid var(--line); }
+.lab-hero h1 { color:var(--accent-dark); }
+.lab-hero p,.lab-title p { margin-top:10px; color:var(--muted); }
+.lab-art { aspect-ratio:2.08; background:#102a21 url(landing-art.jpg) no-repeat 95.2% 16.8% / 212% auto; border-radius:12px; }
+.lab-cards,.lab-workbench { display:grid; gap:16px; margin-top:18px; }
+.lab-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lab-workbench { grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); }
+.lab-panel { min-width:0; border:1px solid var(--line); background:var(--card); border-radius:16px; padding:clamp(16px,2.5vw,28px); }
+.lab-panel p { margin:10px 0; }
+.lab-index { padding-top:24px; }
+.lab-title { margin:20px 0; }
+.lab-title h1 { font-size:clamp(2.15rem,5vw,4rem); }
+.lab-breadcrumb { margin-top:20px; }
+.lab-panel label { display:block; font-weight:700; margin-top:16px; }
+.lab-panel input[type=range] { display:block; width:100%; accent-color:var(--accent); min-height:32px; }
+.lab-panel output { color:var(--accent-dark); font-weight:700; }
+.lab-chart { display:block; width:100%; height:clamp(220px,34vw,340px); }
+.lab-reading { display:inline-block; background:var(--soft); border-radius:8px; padding:6px 10px; }
+.lab-page button { font:inherit; cursor:pointer; border:1px solid var(--accent); border-radius:8px; padding:7px 14px; color:var(--accent-dark); background:var(--card); }
+.lab-tabs { display:flex; flex-wrap:wrap; gap:8px 20px; padding:10px 0; border-bottom:1px solid var(--line); }
+.lab-theory { margin-top:18px; }
+@media(max-width:720px) {
+    .lab-cards,.lab-workbench,.lab-hero { grid-template-columns:minmax(0,1fr); }
+    .lab-hero { padding:25px 0; gap:18px; }
+}
+ .embedded-experiment .lab-header, .embedded-experiment .lab-breadcrumb { display: none; }
+
+.embedded-experiment .experiment-page-title { display: none; }
+.experiment-theory { padding-top: 22px; }
+.experiment-theory h2 { font-size: clamp(1.1rem, 2.3vw, 1.4rem); }
+.experiment-theory p { margin-top: 8px; color: var(--muted); }
+
+
+.embedded-experiment { scrollbar-gutter: stable; }
+.embedded-experiment .lab-page {
+    width: 100%;
+    max-width: none;
+    padding: 10px clamp(16px, 4vw, 44px) clamp(24px, 5vw, 52px);
+}
+.experiment-theory .model-equation {
+    margin: 16px 0;
+    padding: clamp(12px, 3vw, 20px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--ink);
+    font: 1.08rem/1.6 "Cambria Math", "STIX Two Text", Georgia, serif;
+    font-size: clamp(1rem, 2.7vw, 1.25rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.model-references { padding-left: 1.3rem; margin-top: 8px; overflow-wrap: anywhere; }
+.model-references li + li { margin-top: 4px; }
+.model-experiment { margin-top: 24px; }
+.model-experiment > p { margin-top: 8px; color: var(--muted); }
+.lab-workbench select {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+}
+.lab-workbench form button { margin-top: 16px; }
+.model-key { color: var(--muted); font-size: 13px; }
+.model-key { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.model-series::before { content: "━"; margin-right: 5px; color: #1d6b52; }
+.model-series-1::before { content: "┅"; color: #7853a0; }
+.model-series-2::before { content: "●"; color: #a15126; }
+
+.model-interpretation {
+    margin-top: 18px;
+    padding: 17px clamp(15px, 3vw, 24px);
+    background: var(--soft);
+    border-radius: 12px;
+}
+.lab-page .model-interpretation h2 { font-size: clamp(1.05rem, 2.5vw, 1.3rem); }
+.model-interpretation p { margin-top: 6px; }

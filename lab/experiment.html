@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Simulator experiment</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main class="site-shell lab-page">
+<p class="lab-breadcrumb"><a href="../index.html#experiment-catalog">← Back to experiments</a></p>
+<div class="lab-title experiment-page-title"><h1 id="model-title">Experiment</h1></div>
+<section class="experiment-theory" aria-labelledby="theory-heading">
+  <h2 id="theory-heading">Theory</h2>
+  <p id="model-theory"></p>
+  <p class="model-equation" id="model-equation"></p>
+  <p id="model-scope"></p>
+</section>
+<section class="experiment-theory" aria-labelledby="reading-heading">
+  <h2 id="reading-heading">Further reading</h2>
+  <ul class="model-references" id="model-references"></ul>
+</section>
+<section class="model-experiment" aria-labelledby="interactive-heading">
+  <h2 id="interactive-heading">Interactive experiment</h2>
+  <p id="model-task"></p>
+  <div class="lab-workbench">
+    <form class="lab-panel" id="model-controls"></form>
+    <div class="lab-panel">
+      <canvas class="lab-chart" id="model-chart" role="img"></canvas>
+      <p id="model-key" class="model-key"></p>
+      <output class="lab-reading" id="model-reading"></output>
+    </div>
+  </div>
+</section>
+<noscript><p>Enable JavaScript to load the experiment and its references.</p></noscript>
+<section class="model-interpretation" aria-labelledby="interpretation-heading">
+  <h2 id="interpretation-heading">What these settings show</h2>
+  <p id="model-explanation"></p>
+</section>
+</main>
+<script src="models.js"></script>
+<script src="experiment.js"></script>
+</body>
+</html>

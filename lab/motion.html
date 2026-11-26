@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"><title>Motional Dephasing</title></head><body><div class="site-shell lab-page">
+<header class="lab-header"><strong>Kratveer Singh</strong><a href="../index.html#simulations">Academic homepage</a></header><main>
+<p class="lab-breadcrumb"><a href="../index.html#experiment-catalog">← Back to experiments</a></p>
+<div class="lab-title experiment-page-title"><h1>Motional Dephasing</h1></div>
+<section class="experiment-theory" aria-labelledby="motion-theory">
+    <h2 id="motion-theory">How motional dephasing works</h2>
+    <p>In a superposition of two motional Fock states, a trap-frequency offset causes the states to accumulate a relative phase. When that offset varies from shot to shot, averaging reduces the measured coherence.</p>
+    <p>For quasi-static Gaussian frequency noise, the normalized coherence is</p>
+    <p class="model-equation">C(t) = exp[−(2π Δn σ<sub>ν</sub> t)<sup>2</sup> / 2]</p>
+    <p>Δn is the Fock-state separation and σ<sub>ν</sub> is the RMS frequency noise in Hz. In an ideal Ramsey measurement, this coherence sets the fringe contrast. An ideal midpoint echo reverses phase accumulation in the second half, cancelling an offset that stays constant within each shot.</p>
+</section>
+<section class="experiment-theory" aria-labelledby="dephasing-reading">
+    <h2 id="dephasing-reading">Further reading</h2>
+    <ul class="model-references">
+        <li><a href="https://doi.org/10.1103/5nxx-r97j" target="_blank" rel="noopener">Kovalenko et al. (2025), Quantum non-Gaussian coherences of an oscillating atom</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4898965/" target="_blank" rel="noopener">Wineland et al. (1998), Experimental Issues in Coherent Quantum-State Manipulation of Trapped Atomic Ions</a></li>
+    </ul>
+</section>
+<section class="model-experiment" aria-labelledby="dephasing-experiment">
+<h2 id="dephasing-experiment">Interactive experiment</h2>
+<p>Change the noise or the Fock-state separation and compare the resulting coherence time. At zero noise the model predicts no dephasing.</p>
+<div class="lab-workbench" id="simulation">
+  <form class="lab-panel" id="parameters">
+    <h2>Parameters</h2>
+    <label for="gap">Fock-state separation <output id="gap-value">6</output></label><input id="gap" type="range" min="1" max="12" value="6">
+    <label for="noise">RMS frequency noise <output id="noise-value">5 Hz</output></label><input id="noise" type="range" min="0" max="15" step="0.5" value="5">
+    <label for="time">Evolution time <output id="time-value">7.50 ms</output></label><input id="time" type="range" min="0" max="20" step=".01" value="7.50">
+    <label for="sequence">Pulse sequence</label>
+    <select id="sequence"><option value="free">Free evolution</option><option value="echo">Ideal midpoint echo</option></select>
+    <button type="reset">Reset</button>
+  </form>
+  <section class="lab-panel"><h2>Motional coherence</h2>
+    <p class="lab-reading">1/e coherence time <output id="lifetime">7.50 ms</output></p>
+    <canvas class="lab-chart" id="plot" role="img" aria-label="Normalized coherence as a function of evolution time"></canvas>
+    <p>Coherence at selected time <output id="coherence">36.8%</output></p>
+  </section>
+</div></section>
+<section class="model-interpretation" aria-labelledby="motion-interpretation">
+    <h2 id="motion-interpretation">What these settings show</h2>
+    <p id="motion-explanation"></p>
+</section>
+</main></div><script src="motion.js"></script></body></html>

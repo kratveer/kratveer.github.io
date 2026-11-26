@@ -15,8 +15,23 @@
 
 <body>
 <div class="site-shell">
-
-    <main>
+    <nav class="profile-menu" aria-label="Homepage">
+        <a href="#about">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+            <span>About me</span>
+        </a>
+        <a href="#publications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg>
+            <span>Publications</span>
+        </a>
+        <a href="#simulations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7l-5 8.5a1.7 1.7 0 0 0 1.5 2.5h11a1.7 1.7 0 0 0 1.5-2.5L14 10V3M8 15h8"/></svg>
+            <span>Lab Simulator</span>
+        </a>
+    </nav>
+    <div class="profile-layout">
+        <main id="content">
+            <div class="profile-view" id="about" data-view aria-label="About me">
 
         <!-- HERO / INTRO -->
         <section class="hero" id="top">
@@ -67,15 +82,15 @@
         </section>
 
         <!-- ABOUT + EDUCATION -->
-        <section id="about" class="section about-section">
-            <div class="section-label">01 / ABOUT</div>
+        <section class="section about-section">
+            
 
             <div class="about-content">
                 <div class="about-text">
-                    <h2>Education</h2>
+                    <h2>About me</h2>
 
-                    <p class="lead">
-                        <p>I am a PhD researcher in the Department of Optics at Palacký University Olomouc, working experimentally with trapped calcium ions. My research involves laser cooling and coherent control of the internal and motional states of ions, including the preparation and characterization of non-classical motional states.</p>
+
+                        <p class="lead">I am a PhD researcher in the Department of Optics at Palacký University Olomouc, working experimentally with trapped calcium ions. My research involves laser cooling and coherent control of the internal and motional states of ions, including the preparation and characterization of non-classical motional states.</p>
 
                         <p>I primarily focus on studying the optical emission from trapped-ion chains through photon-correlation and interference measurements, exploring collective effects such as bunching, antibunching and coherent optical interference. I am also interested in developing experimental techniques for improved motional control, including sideband and EIT cooling, and in understanding how these controlled atomic systems can be used to investigate quantum optical phenomena.
                     </p>
@@ -105,7 +120,7 @@
 
         <!-- RESEARCH -->
         <section id="research" class="section">
-            <div class="section-label">02 / RESEARCH</div>
+
 
             <div class="section-heading">
                 <h2>Research interests</h2>
@@ -158,12 +173,14 @@
             </div>
         </section>
 
+            </div>
+
         <!-- PUBLICATIONS -->
-        <section id="publications" class="section">
-            <div class="section-label">03 / PUBLICATIONS</div>
+        <section id="publications" class="section profile-view" data-view aria-labelledby="publications-title">
+
 
             <div class="section-heading">
-                <h2>Publications</h2>
+                <h2 id="publications-title">Publications</h2>
             </div>
 
             <div class="publication-list">
@@ -195,7 +212,7 @@
                     <div class="pub-index">03</div>
                     <div class="pub-main">
                         <p class="pub-meta">K. Singh · A. Cidrim · A. Kovalenko · T. Pham · O. Cip · L. Slodička · R. Bachelard</p>
-                        <h3>Coherent Control of Photon Correlation in Trapped Ion Crystals</h3>
+                        <h3>Coherent Control of Photon Correlations in Trapped Ion Crystals</h3>
                         <p class="pub-venue">Physical Review Letters · 2025</p>
                         <div class="pub-actions">
                             <a href="https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.134.203602" class="text-link">Article Access ↗</a>
@@ -210,7 +227,7 @@
                         <h3>Quantum non-Gaussian coherences of an oscillating atom</h3>
                         <p class="pub-venue">Physical Review Research · 2025</p>
                         <div class="pub-actions">
-                            <a href="https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.134.203602" class="text-link">Article Access ↗</a>
+                            <a href="https://doi.org/10.1103/5nxx-r97j" class="text-link">Article Access ↗</a>
                         </div>
                     </div>
                 </article>
@@ -254,7 +271,102 @@
             </div>
         </section>
 
-    </main>
+        <section id="simulations" class="section profile-view" data-view aria-labelledby="experiment-catalog-title">
+            <div class="lab-catalog" id="experiment-catalog">
+                <h2 id="experiment-catalog-title">Experiments</h2>
+                <p>Explore trapped-ion physics, from the motion of a single ion to light from an ion crystal.</p>
+                <section class="catalog-group" aria-labelledby="catalog-motion">
+                    <h3 id="catalog-motion">Motional coherence and quantum states</h3>
+                    <ul class="catalog-grid">
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4v16h19M5 6c5 0 4 11 16 11"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/motion.html">Motional dephasing</a></h4>
+
+                            <p>Vary trap-frequency noise and Fock-state separation to see how coherence decays.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 13c3 0 3-7 6-7s3 12 6 12 3-9 6-9h2"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=ramsey">Ramsey interferometry</a></h4>
+                            <p>Scan the readout phase and see how detuning and free evolution affect the Ramsey fringe.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5 12c0-8 14-8 14 0s-14 8-14 0ZM9 12c0-4 6-4 6 0s-6 4-6 0Z"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=wigner">Fock states and Wigner functions</a></h4>
+                            <p>Compare phase-space slices of pure number states and see how parity sets the value at the origin.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5 18c-3-3 10-16 13-13s-10 16-13 13Z"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=squeezing">Quantum squeezing</a></h4>
+                            <p>Rotate the squeezing angle and compare quadrature noise with the vacuum level.</p>
+                        </li>
+                    </ul>
+                </section>
+                <section class="catalog-group" aria-labelledby="catalog-traps">
+                    <h3 id="catalog-traps">Trapping and laser control</h3>
+                    <ul class="catalog-grid">
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM17 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=crystal">Ion crystal equilibrium</a></h4>
+                            <p>Vary axial confinement and see how it changes the equilibrium spacing of two calcium ions.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h7m-3-3 3 3-3 3M21 16h-7m3-3-3 3 3 3M8 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM16 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=modes">Collective normal modes</a></h4>
+                            <p>Compare the axial trajectories and frequencies of the two-ion center-of-mass and stretch modes.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h8M3 6h8m0 0 3-3m-3 3 3 3m-3-3 3 6m2-9h5m-5 6h5m-5 3h5"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=zeeman">Atomic structure and Zeeman splitting</a></h4>
+                            <p>Change the magnetic field to see how the calcium-ion ground-state sublevels split.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 17h4v-8h4v8h4V5h4v12h4"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=rabi">Carrier and sideband Rabi dynamics</a></h4>
+                            <p>Compare carrier, red-sideband, and blue-sideband excitation for different phonon numbers.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h17M7 17v-3m4 3v-6m4 6V8m4 9V5"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=heating">Motional heating and thermometry</a></h4>
+                            <p>Vary the heating rate and read out the expected red-to-blue sideband ratio.</p>
+                        </li>
+                    </ul>
+                </section>
+                <section class="catalog-group" aria-labelledby="catalog-optics">
+                    <h3 id="catalog-optics">Photon optics and collective emission</h3>
+                    <ul class="catalog-grid">
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9c3 0 3-4 5-4s2 4 5 4 3-4 5-4 2 4 5 4M2 16c3 0 3-4 5-4s2 4 5 4 3-4 5-4 2 4 5 4"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=interference">Multi-ion optical interference</a></h4>
+                            <p>Change ion positions or the collection angle and inspect the far-field pattern and collected light.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5v15h18M7 17v-4m4 4v-7m4 7V6m4 11v-4"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=photons">Photon correlations</a></h4>
+                            <p>Compare antibunched, coherent, and thermal light and see how background affects the correlation.</p>
+                        </li>
+                        <li>
+                            <div class="catalog-card-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm18 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM7 12c2-6 4-6 5 0s3 6 5 0"/></svg></div>
+                            <h4><a class="experiment-trigger" href="lab/experiment.html?model=dipoles">Dipole interactions and collective decay</a></h4>
+                            <p>Vary separation and dipole orientation to compare collective decay rates and coherent exchange.</p>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+        <dialog class="experiment-sheet" id="experiment-sheet" aria-labelledby="experiment-title">
+            <div class="experiment-sheet-header">
+                <button type="button" class="experiment-dismiss" data-dismiss aria-label="Back to experiments" title="Back to experiments" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg>
+                </button>
+                <h2 id="experiment-title"></h2>
+                <button type="button" class="experiment-dismiss" data-dismiss aria-label="Close experiment" title="Close experiment">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <div class="experiment-sheet-body" id="experiment-body"></div>
+        </dialog>
+        </main>
+    </div>
 
     <footer>
         <span>© <span id="year"></span> Kratveer Singh</span>
